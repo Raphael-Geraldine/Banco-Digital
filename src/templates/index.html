@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - Banco Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0b0b0f;
+            background-image: 
+                radial-gradient(circle at 10% 15%, rgba(10, 132, 255, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 90% 85%, rgba(48, 209, 88, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(191, 90, 242, 0.06) 0%, transparent 50%);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            color: #f5f5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 12px;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        /*PARA CELULAR */
+        @media (max-width: 480px) {
+            body {
+                align-items: flex-start;
+                padding-top: 24px;
+            }
+            .the-card {
+                max-width: 100%;
+                border-radius: 20px;
+                padding: 20px 16px;
+            }
+        }
+
+        .the-card {
+            background: rgba(22, 22, 25, 0.75);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        .bento-subcard {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            transition: all 0.2s ease;
+        }
+
+        .the-balance-card {
+            background: linear-gradient(135deg, rgba(10, 132, 255, 0.2) 0%, rgba(94, 92, 230, 0.2) 100%);
+            border: 1px solid rgba(10, 132, 255, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .the-btn-action-green {
+            background: rgba(48, 209, 88, 0.15);
+            border: 1px solid rgba(48, 209, 88, 0.3);
+            color: #30d158;
+            border-radius: 16px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .the-btn-action-green:hover {
+            background: #1e943a ;
+            color: #000000;
+            box-shadow: 0 8px 20px rgba(48, 209, 88, 0.3);
+        }
+
+        .the-btn-action-purple {
+            background: rgba(191, 90, 242, 0.15);
+            border: 1px solid rgba(191, 90, 242, 0.3);
+            color: #bf5af2;
+            border-radius: 16px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .the-btn-action-purple:hover {
+            background: #7b399c;
+            color: #000000;
+            box-shadow: 0 8px 20px rgba(191, 90, 242, 0.3);
+        }
+
+        .the-btn-danger {
+            background: rgba(255, 69, 58, 0.15);
+            border: 1px solid rgba(255, 69, 58, 0.3);
+            color: #ff453a;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+        .the-btn-danger:hover {
+            background: #ff453a;
+            color: #ffffff;
+        }
+
+        .text-label {
+            color: #86868b;
+        }
+        .text-title {
+            color: #f5f5f7;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-6 flex items-center justify-center">
+    <div class="max-w-4xl w-full the-card p-8">
+        
+        <!-- Cabeçalho do Painel -->
+        <div class="flex justify-between items-center border-b border-white/10 pb-6 mb-6">
+            <div>
+                <h1 id="nomeUsuario" class="text-2xl font-bold text-title">Olá, {{nome}}!</h1>
+                <p class="text-label text-xs tracking-wider uppercase mt-1">Conta: <span id="spanConta" class="text-white font-medium">{{conta}}</span></p>
+            </div>
+            <a href="/login" class="the-btn-danger px-4 py-2 text-xs font-semibold tracking-wide">Sair</a>
+        </div>
+
+        <!-- Card de Saldo -->
+        <div class="the-balance-card p-6 mb-6 shadow-xl">
+            <p class="text-label text-xs uppercase tracking-wider font-medium">Saldo Disponível</p>
+            <h2 id="saldoUsuario" class="text-3xl font-extrabold text-white mt-2 tracking-tight">R$ {{saldo}}</h2>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <a id="linkTransferencia" href="/transferencia?conta={{conta}}" class="the-btn-action-green py-4 px-6 text-center flex items-center justify-center text-sm tracking-wide">
+                Fazer Transferência
+            </a>
+            <a id="linkInvestimentos" href="/investimentos?conta={{conta}}" class="the-btn-action-purple py-4 px-6 text-center flex items-center justify-center text-sm tracking-wide">
+                Ver / Fazer Investimentos
+            </a>
+        </div>
+
+        <!-- Seção de Investimentos Atuais -->
+        <div class="bento-subcard p-6">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-label mb-4">Seus Investimentos</h3>
+            
+            <div id="listaInvestimentos" class="space-y-3">
+                {{#investimentos}}
+                <div class="flex justify-between items-center bg-white/5 p-4 rounded-xl border border-white/5">
+                    <span class="font-medium text-title text-sm">{{nome}}</span>
+                    <span class="text-[#30d158] font-bold text-sm">R$ {{valor}}</span>
+                </div>
+                {{/investimentos}}
+                
+                {{^investimentos}}
+                <p class="text-label text-sm">Você ainda não possui investimentos aplicados.</p>
+                {{/investimentos}}
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const conta = urlParams.get('conta');
+
+    function formatarMoeda(valor) {
+        return Number(valor).toLocaleString('pt-BR', { 
+            style: 'currency', 
+            currency: 'BRL' 
+        });
+    }
+
+    async function atualizarPainel() {
+        if (!conta) return;
+        try {
+            const res = await fetch(`/api/dados-painel?conta=${conta}`);
+            if (res.ok) {
+                const data = await res.json();
+
+                // Atualiza o saldo formatado perfeitamente
+                document.getElementById('saldoUsuario').innerText = formatarMoeda(data.saldo);
+
+                // Atualiza a lista de investimentos (se zerar, some e mostra a mensagem de vazio)
+                const container = document.getElementById('listaInvestimentos');
+                if (data.investimentos && data.investimentos.length > 0) {
+                    let html = '';
+                    data.investimentos.forEach(inv => {
+                        html += `
+                            <div class="flex justify-between items-center bg-white/5 p-4 rounded-xl border border-white/5">
+                                <span class="font-medium text-title text-sm">${inv.nome}</span>
+                                <span class="text-[#30d158] font-bold text-sm">${formatarMoeda(inv.valor)}</span>
+                            </div>
+                        `;
+                    });
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = `<p class="text-label text-sm">Você ainda não possui investimentos aplicados.</p>`;
+                }
+            }
+        } catch (err) {
+            console.error("Erro ao atualizar o painel", err);
+        }
+    }
+
+    // Atualiza a cada 1 segundo
+    setInterval(atualizarPainel, 1000);
+
+    // Formatação inicial ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+        const elSaldo = document.getElementById('saldoUsuario');
+        if (elSaldo) {
+            let textoLimpo = elSaldo.innerText.replace('R$', '').trim();
+            let numero = parseFloat(textoLimpo);
+            if (!isNaN(numero)) elSaldo.innerText = formatarMoeda(numero);
+        }
+
+        const valoresInvestimentos = document.querySelectorAll('.text-\\[\\#30d158\\], .text-green-600.font-bold');
+        valoresInvestimentos.forEach(el => {
+            let textoLimpo = el.innerText.replace('R$', '').trim();
+            let numero = parseFloat(textoLimpo);
+            if (!isNaN(numero)) {
+                el.innerText = formatarMoeda(numero);
+                el.className = "text-[#30d158] font-bold text-sm";
+            }
+        });
+    });
+    </script>
+</body>
+</html>

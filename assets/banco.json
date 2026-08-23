@@ -1,0 +1,61 @@
+[
+    {
+        "investimentos": [
+            {
+                "valorAplicado": 1845.55,
+                "nome": "Criptomoedas"
+            }
+        ],
+        "saldo": 3150.0900000000001,
+        "senha": "123",
+        "nome": "User1",
+        "numeroConta": "1001",
+        "id": 1
+    },
+    {
+        "id": 2,
+        "numeroConta": "1002",
+        "nome": "User2",
+        "senha": "123",
+        "saldo": 2250.2199999999998,
+        "investimentos": [
+            
+        ]
+    },
+    {
+        "investimentos": [
+            {
+                "valorAplicado": 1145.74,
+                "nome": "Ações da Bolsa"
+            }
+        ],
+        "saldo": 1252.8,
+        "senha": "123",
+        "nome": "User3",
+        "numeroConta": "1003",
+        "id": 3
+    },
+    {
+        "investimentos": [
+            {
+                "valorAplicado": 2055.4400000000001,
+                "nome": "Renda Fixa"
+            }
+        ],
+        "saldo": 4367,
+        "senha": "123",
+        "nome": "User4",
+        "numeroConta": "1004",
+        "id": 4
+    },
+    {
+        "id": 5,
+        "numeroConta": "1005",
+        "nome": "User5",
+        "senha": "123",
+        "saldo": 0,
+        "investimentos": [
+            
+        ]
+    }
+]
