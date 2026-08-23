@@ -1,0 +1,16 @@
+# Build e Executáveis
+build/
+Main
+*.out
+*.exe
+*.o
+
+# Pastas do VS Code
+.vscode/
+
+# Arquivos do MacOS
+*.dSYM/
+.DS_Store
+
+# CMake
+CMakeLists.txt
