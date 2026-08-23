@@ -2,11 +2,11 @@
     {
         "investimentos": [
             {
-                "valorAplicado": 1845.55,
+                "valorAplicado": 1716.78,
                 "nome": "Criptomoedas"
             }
         ],
-        "saldo": 3150.0900000000001,
+        "saldo": 2450.0900000000001,
         "senha": "123",
         "nome": "User1",
         "numeroConta": "1001",
@@ -25,7 +25,7 @@
     {
         "investimentos": [
             {
-                "valorAplicado": 1145.74,
+                "valorAplicado": 1138.3399999999999,
                 "nome": "Ações da Bolsa"
             }
         ],
@@ -38,7 +38,7 @@
     {
         "investimentos": [
             {
-                "valorAplicado": 2055.4400000000001,
+                "valorAplicado": 2093.9400000000001,
                 "nome": "Renda Fixa"
             }
         ],
@@ -53,9 +53,12 @@
         "numeroConta": "1005",
         "nome": "User5",
         "senha": "123",
-        "saldo": 0,
+        "saldo": 500,
         "investimentos": [
-            
+            {
+                "nome": "Tesouro Direto",
+                "valorAplicado": 200.86000000000001
+            }
         ]
     }
 ]

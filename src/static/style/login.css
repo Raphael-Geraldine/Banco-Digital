@@ -1,0 +1,97 @@
+body {
+    background-color: #0b0b0f;
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(29, 78, 216, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(147, 51, 234, 0.1) 0%, transparent 40%);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    color: #f5f5f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 12px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/*PARA CELULAR */
+@media (max-width: 480px) {
+    body {
+        align-items: flex-start;
+        padding-top: 24px;
+    }
+    .the-card {
+        max-width: 100%;
+        border-radius: 20px;
+        padding: 20px 16px;
+    }
+}
+
+.the-card {
+    background: rgba(22, 22, 25, 0.75);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+.the-tab {
+    transition: all 0.2s ease;
+    color: #86868b;
+}
+.the-tab-active-login {
+    color: #ffffff !important;
+    border-bottom: 2px solid #0a84ff !important;
+}
+.the-tab-active-cadastro {
+    color: #ffffff !important;
+    border-bottom: 2px solid #30d158 !important;
+}
+
+.the-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f5f5f7;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+.the-input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #0a84ff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25);
+}
+
+.the-btn-blue {
+    background: #0a84ff;
+    color: #ffffff;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(10, 132, 255, 0.3);
+}
+.the-btn-blue:hover {
+    background: #0071e3;
+    box-shadow: 0 6px 16px rgba(10, 132, 255, 0.4);
+}
+
+.the-btn-green {
+    background: #30d158;
+    color: #000000;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(48, 209, 88, 0.3);
+}
+.the-btn-green:hover {
+    background: #28be4c;
+    box-shadow: 0 6px 16px rgba(48, 209, 88, 0.4);
+}
+
+.text-label {
+    color: #86868b;
+}
+.text-title {
+    color: #f5f5f7;
+}

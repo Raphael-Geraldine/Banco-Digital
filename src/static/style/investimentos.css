@@ -1,0 +1,116 @@
+body {
+    background-color: #0b0b0f;
+    background-image: 
+        radial-gradient(circle at 15% 10%, rgba(191, 90, 242, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(10, 132, 255, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(48, 209, 88, 0.05) 0%, transparent 50%);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    color: #f5f5f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 12px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/*PARA CELULAR */
+@media (max-width: 480px) {
+    body {
+        align-items: flex-start;
+        padding-top: 24px;
+    }
+    .the-card {
+        max-width: 100%;
+        border-radius: 20px;
+        padding: 20px 16px;
+    }
+}
+
+.the-card {
+    background: rgba(22, 22, 25, 0.75);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+.bento-subcard {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 18px;
+    transition: all 0.2s ease;
+}
+
+.the-invest-card {
+    background: linear-gradient(135deg, rgba(191, 90, 242, 0.2) 0%, rgba(94, 92, 230, 0.2) 100%);
+    border: 1px solid rgba(191, 90, 242, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.the-input, select.the-input {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #f5f5f7 !important;
+    border-radius: 12px !important;
+    transition: all 0.2s ease;
+}
+.the-input:focus, select.the-input:focus {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: #bf5af2 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(191, 90, 242, 0.25) !important;
+}
+
+select.the-input option {
+    background-color: #161619;
+    color: #f5f5f7;
+}
+
+.the-btn-purple {
+    background: #bf5af2;
+    color: #000000;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(191, 90, 242, 0.3);
+}
+.the-btn-purple:hover {
+    background: #af45e2;
+    box-shadow: 0 6px 16px rgba(191, 90, 242, 0.4);
+}
+
+.the-btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f5f5f7;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+.the-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.the-btn-danger {
+    background: rgba(255, 69, 58, 0.15);
+    border: 1px solid rgba(255, 69, 58, 0.3);
+    color: #ff453a;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+.the-btn-danger:hover {
+    background: #ff453a;
+    color: #ffffff;
+}
+
+.text-label {
+    color: #86868b;
+}
+.text-title {
+    color: #f5f5f7;
+}
