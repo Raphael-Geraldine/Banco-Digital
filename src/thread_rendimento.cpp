@@ -5,6 +5,8 @@
 
 ThreadRendimento::ThreadRendimento(Banco* b) : banco(b), executando(true) {}
 
+ThreadRendimento::~ThreadRendimento() {}
+
 void* ThreadRendimento::run() {
     while (executando) {
         // Dorme em fatias de 1 segundo, totalizando 1 minuto, 

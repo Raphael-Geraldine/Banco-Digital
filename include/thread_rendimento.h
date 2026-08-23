@@ -12,6 +12,7 @@ private:
 
 public:
     ThreadRendimento(Banco* b);
+    ~ThreadRendimento();
     void* run() override;
     void parar();
 };

@@ -131,22 +131,28 @@ int Banco::gerarProximoId() const {
 }
 
 void Banco::atualizarRendimentos() {
+
+    atualizarTaxas();
+
     for (auto& usuario : usuarios) {
         // apagar os itens que zerarem de forma segura
         for (auto it = usuario.investimentos.begin(); it != usuario.investimentos.end(); ) {
             double taxa = 0.0;
 
-            if (it->nome == "Tesouro Direto" || it->nome == "Renda Fixa") {
-                taxa = ((double)rand() / RAND_MAX) * 0.004 + 0.001; // Baixo risco
+            if (it->nome == "Tesouro Direto") {
+                taxa = taxas.tesouroDireto;
             } 
+            else if (it->nome == "Renda Fixa") {
+                taxa = taxas.rendaFixa;
+            }
             else if (it->nome == "Ações da Bolsa") {
-                taxa = ((double)rand() / RAND_MAX) * 0.035 - 0.015; // Médio/Alto risco
+                taxa = taxas.acoesDaBolsa;
             } 
             else if (it->nome == "Criptomoedas") {
-                taxa = ((double)rand() / RAND_MAX) * 0.09 - 0.04; // Altíssimo risco
+                taxa = taxas.criptomoedas;
             }
             else {
-                taxa = ((double)rand() / RAND_MAX) * 0.02 - 0.01;
+                taxa = taxas.outro;
             }
 
             it->valorAplicado += it->valorAplicado * taxa;
@@ -163,4 +169,19 @@ void Banco::atualizarRendimentos() {
         }
     }
     salvarNoArquivo();
+}
+
+void Banco::atualizarTaxas() {
+    // Baixo risco: entre 0,1% e 0,5%
+    taxas.tesouroDireto = ((double)rand() / RAND_MAX) * 0.004 + 0.001; 
+    taxas.rendaFixa = ((double)rand() / RAND_MAX) * 0.004 + 0.001; 
+
+    // Médio/Alto risco: entre -1,5% de queda e +2,0% de alta
+    taxas.acoesDaBolsa = ((double)rand() / RAND_MAX) * 0.035 - 0.015; 
+
+    // Altíssimo risco: entre -4,0% de queda e +5,0% de alta
+    taxas.criptomoedas = ((double)rand() / RAND_MAX) * 0.09 - 0.04; 
+
+    // Equilibrada: entre -1,0% e +1,0%
+    taxas.outro = ((double)rand() / RAND_MAX) * 0.02 - 0.01;
 }

@@ -6,12 +6,22 @@
 #include "../include/thread_rendimento.h" 
 #include "crow.h"
 
+struct TaxaRendimento {
+    double tesouroDireto;
+    double rendaFixa;
+    double acoesDaBolsa;
+    double criptomoedas;
+    double outro;
+};
+
 class Banco {
 private:
     std::vector<Usuario> usuarios;
     std::string caminhoArquivo;
     
     ThreadRendimento* threadRendimento;
+
+    TaxaRendimento taxas;
 
 public:
     Banco(std::string arquivo = "banco.json");
@@ -29,4 +39,5 @@ public:
     int gerarProximoId() const;
 
     void atualizarRendimentos();
+    void atualizarTaxas();
 };

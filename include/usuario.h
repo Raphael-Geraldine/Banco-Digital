@@ -23,6 +23,7 @@ private:
 public:
     // Construtor
     Usuario(int id, std::string nome, std::string numeroConta, std::string senha, double saldoInicial);
+    ~Usuario();
 
     // Getters
     int getId() const;
@@ -34,10 +35,7 @@ public:
 
     // Autenticação e Operações
     bool validarSenha(const std::string& senhaTentativa) const;
-    bool depositar(double valor);
-    bool sacar(double valor);
     bool transferir(double valor, Usuario& destino);
-    void adicionarInvestimento(std::string nomeInvestimento, double valor);
 
     // --- Persistência com JSON (Crow) ---
     // Transforma o objeto Usuario em um JSON do Crow para salvar no arquivo

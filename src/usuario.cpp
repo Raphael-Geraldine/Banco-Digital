@@ -8,6 +8,8 @@ Usuario::Usuario(int id, std::string nome, std::string numeroConta, std::string 
     this->saldo = saldoInicial;
 }
 
+Usuario::~Usuario() {}
+
 int Usuario::getId() const { return id; }
 std::string Usuario::getNome() const { return nome; }
 std::string Usuario::getNumeroConta() const { return numeroConta; }
@@ -19,29 +21,11 @@ bool Usuario::validarSenha(const std::string& senhaTentativa) const {
     return this->senha == senhaTentativa;
 }
 
-bool Usuario::depositar(double valor) {
-    if (valor <= 0) return false;
-    saldo += valor;
-    return true;
-}
-
-bool Usuario::sacar(double valor) {
-    if (valor <= 0 || valor > saldo) return false;
-    saldo -= valor;
-    return true;
-}
-
 bool Usuario::transferir(double valor, Usuario& destino) {
     if (valor <= 0 || valor > saldo) return false;
     saldo -= valor;
     destino.saldo += valor;
     return true;
-}
-
-void Usuario::adicionarInvestimento(std::string nomeInvestimento, double valor) {
-    if (valor <= 0 || valor > saldo) return;
-    saldo -= valor;
-    investimentos.push_back({nomeInvestimento, valor});
 }
 
 // Conversão para JSON (c/ Crow)
