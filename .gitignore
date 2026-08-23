@@ -14,3 +14,6 @@ Main
 
 # CMake
 CMakeLists.txt
+
+# Banco de Dados (colocando aqui para evitar conflitos de push)
+.json
