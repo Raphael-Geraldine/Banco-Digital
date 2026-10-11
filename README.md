@@ -1,7 +1,8 @@
 # Banco Digital — Análise e Projeto de Sistemas
 
 Projeto em desenvolvimento...
-![Preview](https://github.com/user-attachments/assets/60a2158a-2ef3-443e-9716-f69d9ad0d1ad)
+![Preview](https://github.com/user-attachments/assets/4c3b45ae-2ba4-47a7-a508-9cafe0861ab5)
+
 ### Linguagens:
 
 * **Front-end:** HTML + CSS + Javascript
